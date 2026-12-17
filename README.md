@@ -1,71 +1,64 @@
 # RoadSafe Analytics
 
-RoadSafe Analytics is a Flask based academic demonstration for exploring road accident and fatality records. It provides seven pages: Home, Dashboard, Accident Analysis, Hotspot Detection, Interactive Map, Data Management, and About Project.
+RoadSafe Analytics is now a static, browser based website ready for GitHub Pages. It uses HTML, CSS, and JavaScript; data loading, filters, CSV analysis, risk ranking, and hotspot calculations run in the visitor's browser. The existing `app.py` is retained for reference, but the GitHub Pages site does not use Flask or its API.
 
-## Data note
+## Important data notice
 
-No original Karnataka accident dataset was available when this project was created. The app creates `data/demo_accidents.csv` on first launch. Its synthetic values are clearly labelled in the interface and must not be reported as official accident statistics. Upload your verified CSV on **Data Management** to replace demo data for the current server session.
+`data/demo_accidents.csv` contains synthetic illustrative values for 20 districts and years 2019–2023. These are not official Karnataka accident statistics. The site displays this warning and uses the file only to demonstrate the interface. Upload verified data before drawing real conclusions.
 
-The required CSV headers are `District`, `Year`, `Accident Count`, and `Death Count`. Header matching is case insensitive and accepts common aliases such as `accidents` and `deaths`. Optional fields such as `Latitude`, `Longitude`, `Date`, `Severity`, `Weather`, `Road Type`, and `Vehicle Type` are retained. Invalid or missing required fields produce an error. Uploaded data is held in memory for the running session and is not saved over the demo file.
+Uploaded CSV data is analyzed in the current browser tab and is not sent to a server or saved. Required columns are `District`, `Year`, `Accident Count`, and `Death Count`. Common aliases such as `accidents` and `deaths` are supported. Optional columns include `Latitude`, `Longitude`, `Severity`, `Date`, `Time`, `Weather`, `Road Type`, and `Vehicle Type`.
 
-District risk score: accident-count percentile rank and death-count percentile rank are averaged with equal weight, producing a 0–100 relative score. High is 67 or above, Medium is 34–66.9, and Low is below 34. This is a descriptive comparison, not a causal or exposure-adjusted safety measure.
+## Features
 
-K-Means groups districts by scaled accident and death totals. DBSCAN is used only when uploaded rows have actual coordinates; it uses haversine distance with a 25 km neighborhood and `min_samples=2`. When coordinates are available, Gaussian Kernel Density Estimation also runs with a 10 km bandwidth. The displayed log density is relative and is not an accident probability. District aggregates never become invented map pins. The map shows a Karnataka regional extent with OpenStreetMap tiles and a district risk table; verified district boundary files are not bundled.
+- Seven navigable pages: Home, Dashboard, Accident Analysis, Hotspot Detection, Interactive Map, Data Management, and About Project.
+- Interactive Chart.js trends, district comparisons, optional severity distribution, dashboard filters, analysis filters, district search, year change calculations, and CSV export.
+- In-browser CSV validation, cleaning, duplicate removal, missing-cell summary, preview, and upload.
+- Risk score: mean of the district accident-total percentile and death-total percentile. High is 67 or above, Medium is 34–66.9, and Low is below 34. This relative score is descriptive, not exposure adjusted or causal.
+- If severity values exist, a separate percentile ranking weights Fatal/Critical/Severe as 3, Serious/Moderate/Major as 2, Minor/Slight/Low as 1, and unrecognized labels as 0.
+- K-Means groups districts on standardized accident and death totals. Silhouette score is shown when defined.
+- Coordinate based DBSCAN (haversine, 25 km radius, minimum 2 points) and Gaussian KDE (10 km bandwidth) run only when uploaded coordinate rows exist. KDE log density is relative, not an accident probability. Larger uploads are limited to 1,500 coordinate rows for browser responsiveness, and that sampling is disclosed in the interface.
+- No geographic coordinates, district polygons, or crash pins are invented. The map is a Karnataka regional OpenStreetMap view with district-level risk indicators alongside it; district boundary data is not bundled.
+- The dashboard **Download report** button opens the browser print dialog. Choose **Save as PDF** to export a PDF.
 
-## Requirements
+## Run locally
 
-- Python 3.10 or newer
-- Internet access in the browser for the hosted Chart.js, Leaflet, font, and OpenStreetMap tile assets
+You can open `index.html` directly in a browser, but browsers may block fetching the demo CSV from a `file://` URL. A tiny local web server is more reliable.
 
-## Install and run on Windows
-
-Open a new PowerShell window in this project folder and run:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python app.py
-```
-
-If PowerShell blocks activation, run the app using the virtual environment executable directly:
+With Python installed, open PowerShell or a terminal in this project directory and run:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe app.py
+python -m http.server 8000
 ```
 
-Open **http://127.0.0.1:5000** in your browser. Keep the terminal open while using the site. Press `Ctrl+C` in that terminal to stop the server.
+Then visit **http://localhost:8000**. Stop the server with `Ctrl+C`.
 
-## Install and run on macOS or Linux
+No Python packages or `requirements.txt` are needed for the static website.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python app.py
-```
+## Deploy to GitHub Pages
 
-Then open **http://127.0.0.1:5000**. Press `Ctrl+C` to stop the server.
+1. Create an empty GitHub repository. From this project folder, push the files:
 
-## Pages and features
+   ```bash
+   git init
+   git add .
+   git commit -m "Publish RoadSafe Analytics"
+   git branch -M main
+   git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+   git push -u origin main
+   ```
 
-- **Home:** project overview, demo warning, objectives, and navigation.
-- **Dashboard:** filterable totals, year trends, district comparison, and risk ranking.
-- **Accident Analysis:** district/year/count filters, comparisons, year changes, district search, and filtered CSV export.
-- **Hotspot Detection:** district risk rankings, K-Means grouping, silhouette score where defined, and explicit spatial-data limitations.
-- **Interactive Map:** Karnataka regional map canvas with district risk indicators and district search. It does not show fabricated accident points.
-- **Data Management:** CSV validation, missing/duplicate counts, row preview, and export.
-- **About Project:** project background, problem, objectives, methodology, tools, and a placeholder note for literature because no presentation/references were supplied.
+   Replace the two placeholders with your GitHub username and repository name. `.gitignore` excludes the local `.venv` folder.
+2. On GitHub, open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Choose the `main` branch and `/(root)` folder, then click **Save**.
+5. Wait for the Pages deployment to finish. Open the URL shown in **Settings → Pages**. For a project repository it will look like `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/`.
 
-## API endpoints
+The site uses relative local paths (`static/css/style.css`, `static/js/app.js`, and `data/demo_accidents.csv`) and hash based navigation, so it works under a repository subpath. Chart.js, Leaflet, fonts, and OpenStreetMap tiles load from external services, so those visual features need internet access. The included `.nojekyll` file avoids Jekyll processing.
 
-- `GET /api/summary` — totals and chart/ranking data; accepts `district`, `year`, `min_accidents`, and `min_deaths` filters.
-- `GET /api/hotspots` — risk ranking and aggregate/spatial clustering results when coordinates are available.
-- `POST /api/upload` — accepts multipart CSV field `file`.
-- `GET /api/export` — downloads current or filtered records as CSV.
-- `GET /health` — local server health check.
+## Project files
 
-For an academic submission, replace the demo dataset with verified source data and add the specific literature survey and references from your project presentation.
+- `index.html` — GitHub Pages entry point.
+- `static/css/style.css` — responsive dashboard styling.
+- `static/js/app.js` — navigation, data processing, charts, CSV upload/export, and analysis.
+- `data/demo_accidents.csv` — synthetic demo data, clearly labelled in the UI.
+- `app.py`, `templates/`, and `requirements.txt` — retained from the earlier Flask version; not required for GitHub Pages.
