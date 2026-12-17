@@ -1,0 +1,101 @@
+District,Year,Accident Count,Death Count
+Bengaluru Urban,2019,1240,312
+Bengaluru Urban,2020,890,241
+Bengaluru Urban,2021,1190,287
+Bengaluru Urban,2022,1380,326
+Bengaluru Urban,2023,1510,351
+Mysuru,2019,520,126
+Mysuru,2020,410,101
+Mysuru,2021,488,119
+Mysuru,2022,556,130
+Mysuru,2023,602,143
+Belagavi,2019,610,159
+Belagavi,2020,490,128
+Belagavi,2021,580,145
+Belagavi,2022,647,168
+Belagavi,2023,710,183
+Dakshina Kannada,2019,570,119
+Dakshina Kannada,2020,440,96
+Dakshina Kannada,2021,516,110
+Dakshina Kannada,2022,588,123
+Dakshina Kannada,2023,630,132
+Dharwad,2019,430,112
+Dharwad,2020,340,91
+Dharwad,2021,395,102
+Dharwad,2022,460,119
+Dharwad,2023,498,127
+Kalaburagi,2019,390,121
+Kalaburagi,2020,315,99
+Kalaburagi,2021,365,111
+Kalaburagi,2022,420,129
+Kalaburagi,2023,455,137
+Tumakuru,2019,480,138
+Tumakuru,2020,375,110
+Tumakuru,2021,442,124
+Tumakuru,2022,510,145
+Tumakuru,2023,552,156
+Udupi,2019,280,55
+Udupi,2020,220,46
+Udupi,2021,260,51
+Udupi,2022,301,62
+Udupi,2023,325,67
+Ballari,2019,350,105
+Ballari,2020,282,88
+Ballari,2021,330,97
+Ballari,2022,378,113
+Ballari,2023,412,122
+Hassan,2019,320,81
+Hassan,2020,250,66
+Hassan,2021,294,72
+Hassan,2022,340,86
+Hassan,2023,369,92
+Shivamogga,2019,305,69
+Shivamogga,2020,240,58
+Shivamogga,2021,285,62
+Shivamogga,2022,328,74
+Shivamogga,2023,354,79
+Chikkamagaluru,2019,210,52
+Chikkamagaluru,2020,168,43
+Chikkamagaluru,2021,198,48
+Chikkamagaluru,2022,230,57
+Chikkamagaluru,2023,249,61
+Kodagu,2019,145,31
+Kodagu,2020,117,25
+Kodagu,2021,138,28
+Kodagu,2022,158,34
+Kodagu,2023,172,37
+Kolar,2019,275,83
+Kolar,2020,218,67
+Kolar,2021,256,75
+Kolar,2022,295,90
+Kolar,2023,320,97
+Vijayapura,2019,290,88
+Vijayapura,2020,231,70
+Vijayapura,2021,271,80
+Vijayapura,2022,312,94
+Vijayapura,2023,338,101
+Mandya,2019,330,76
+Mandya,2020,260,63
+Mandya,2021,307,71
+Mandya,2022,353,82
+Mandya,2023,382,88
+Raichur,2019,245,79
+Raichur,2020,194,64
+Raichur,2021,229,73
+Raichur,2022,263,85
+Raichur,2023,285,91
+Bidar,2019,205,63
+Bidar,2020,162,51
+Bidar,2021,191,58
+Bidar,2022,220,67
+Bidar,2023,238,72
+Chitradurga,2019,260,78
+Chitradurga,2020,207,63
+Chitradurga,2021,244,72
+Chitradurga,2022,281,83
+Chitradurga,2023,304,90
+Uttara Kannada,2019,230,48
+Uttara Kannada,2020,184,40
+Uttara Kannada,2021,216,44
+Uttara Kannada,2022,249,51
+Uttara Kannada,2023,270,55
